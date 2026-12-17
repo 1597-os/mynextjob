@@ -1,8 +1,10 @@
 {
-  "name": "find-your-next-job",
-  "version": "0.2.0",
+  "name": "mynextjob",
+  "version": "0.3.0",
   "private": true,
   "license": "MIT",
+  "author": "1597",
+  "homepage": "https://mynextjob.work",
   "description": "Search public boards, review resume evidence and practice interviews with local MCP tools or the terminal.",
   "type": "module",
   "engines": {
@@ -15,9 +17,10 @@
     "shortlist": "node examples/shortlist.js"
   },
   "bin": {
+    "mynextjob": "./bin/mynextjob.js",
     "jobs": "./bin/jobs.js"
   },
-  "repository": "github:1597-os/find-your-next-job",
+  "repository": "github:1597-os/mynextjob",
   "keywords": [
     "mcp",
     "job-search",
@@ -26,6 +29,7 @@
     "career-tools"
   ],
   "files": [
+    "bin/mynextjob.js",
     "bin/jobs.js",
     "src/*.js",
     "skills/opportunity-review/SKILL.md",
