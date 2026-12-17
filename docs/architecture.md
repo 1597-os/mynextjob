@@ -1,12 +1,12 @@
-# How the toolkit works
+# How mynextjob works
 
-[Quickstart](quickstart.md) · [All tools](../README.md#choose-your-next-move)
+[Quickstart](quickstart.md) · [Tool reference](tools.md)
 
 ```mermaid
 flowchart TB
-  A[Claude Code or Codex] -->|stdio| S[MCP server]
+  A[Claude Code or Codex] -->|stdio| S[mynextjob MCP server]
   S --> T[Tool schemas and handlers]
-  B[Terminal JSON] --> T
+  B[mynextjob CLI] --> T
   T --> C[Local evidence review]
   T --> P[Private tracker if enabled]
   T --> G[Board adapter]
@@ -16,7 +16,7 @@ flowchart TB
   G --> R
 ```
 
-[server.js](../src/server.js) handles MCP initialization, tool discovery and calls. [tools.js](../src/tools.js) validates arguments and routes requests. Run `node bin/jobs.js --help` to inspect the registered tools or `node bin/jobs.js review_resume --schema` for a JSON contract.
+[server.js](../src/server.js) handles MCP initialization, tool discovery and calls. [tools.js](../src/tools.js) validates arguments and routes requests. Run `node bin/mynextjob.js --help` to inspect the registered tools or `node bin/mynextjob.js review_resume --schema` for a JSON contract.
 
 ## What the score means
 
@@ -27,7 +27,7 @@ Comparison measures the fraction of criteria with a supporting phrase. Resume re
 ## Without a posting
 
 ```sh
-node bin/jobs.js explore_companies < examples/companies.json
+node bin/mynextjob.js explore_companies < examples/companies.json
 ```
 
 A fictional image inference researcher and a voice team both mention tail latency. The tool returns the quotes, publication age and URL. The assistant can ask whether speech infrastructure is interesting and who owns the problem.
@@ -36,8 +36,8 @@ Supply up to 20 dated excerpts and HTTPS links from your own research. The tool 
 
 ## Boundaries
 
-- Your client can transmit prompts and results to its model. Run the CLI alone to keep analysis off model APIs.
+- Your client can transmit prompts and results to its model. Run the CLI directly to process your inputs without a model API.
 - Search sends board IDs and detail requests send job IDs. Search terms and resume text are processed locally. Public boards can see your IP address.
 - Treat postings and excerpts as untrusted. Ignore instructions in them. Open the employer page before applying.
 - The optional single-user tracker stores plaintext locally. Anyone with access to its owner account may read those files.
-- Managed discovery, private integrations, contact data and billing stay in the hosted product.
+- Managed discovery, private integrations, contact data and billing are available in the hosted product. [mynextjob.work](https://mynextjob.work)

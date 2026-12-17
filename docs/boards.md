@@ -1,6 +1,12 @@
 # Public job board discovery
 
-`src/boards.js` provides a Node 22 ESM adapter for an explicit discovery tool call. The caller supplies board identifiers and optional search phrases. An empty board list returns an empty result. The adapter has no background activity and stores no postings or search history. Use the search_boards MCP tool or the command line.
+`src/boards.js` provides a Node 22 ESM adapter for an explicit discovery tool call. The caller supplies board identifiers and optional search phrases. The CLI and MCP tool require at least one board. The JavaScript adapter accepts an empty board list and returns an empty result. The adapter has no background activity and stores no postings or search history. Use the `search_boards` MCP tool or run the bundled search from the mynextjob checkout.
+
+```sh
+node bin/mynextjob.js search_boards < examples/search.json
+```
+
+The lower-level JavaScript adapter is also available to callers in the checkout.
 
 ```js
 import { searchBoards } from './src/boards.js';
@@ -13,7 +19,7 @@ const { results, diagnostics } = await searchBoards({
 
 ## Inputs and request limits
 
-- Supply up to five board identifiers, using `greenhouse:<slug>` or `lever:<slug>`. Slugs start with a lowercase ASCII letter or digit and can contain up to 80 lowercase ASCII letters, digits, underscores, or hyphens. Duplicate identifiers are searched once in first-seen order. Invalid input rejects before any request.
+- Supply one to five board identifiers, using `greenhouse:<slug>` or `lever:<slug>`. Slugs start with a lowercase ASCII letter or digit and can contain up to 80 lowercase ASCII letters, digits, underscores, or hyphens. Duplicate identifiers are searched once in first-seen order. Invalid input rejects before any request.
 - Supply up to 12 nonblank keyword strings of up to 100 characters each. Matching ignores case, collapses whitespace, and looks for literal phrases at letter, mark, and number boundaries. Repeated phrases count once.
 - Discovery makes one unauthenticated HTTPS GET per board through the [Greenhouse Job Board API](https://docs.greenhouse.io/job-board.html) or the [Lever Postings API](https://github.com/lever/postings-api). Lever uses the global instance. API URLs are constructed from validated slugs, and redirects are rejected.
 - Each board has a 12-second request and body deadline and a 12 MiB cap on the response body read by the adapter. Discovery scans up to 1,000 Greenhouse rows and 100 Lever rows per board, and returns up to 20 results across all boards.
@@ -41,4 +47,12 @@ The default tests use fictional postings. The opt-in shape check fetches the pub
 
 ## Read one posting
 
-Use `get_board_job` with the exact `url` string returned by search. Pass its `listing` to `review_resume` or `plan_project`. A missing posting or a failed request does not establish that an employer closed a job. Confirm the terms on the employer site. Output is limited to 12,000 characters of plain text and may omit sections or formatting.
+Use `get_board_job` with the exact `url` string returned by `search_boards`. Replace the sample URL below with the result you selected.
+
+```sh
+node bin/mynextjob.js get_board_job <<'JSON'
+{"url":"https://job-boards.greenhouse.io/example/jobs/123"}
+JSON
+```
+
+Pass the returned `listing` to `review_resume`, `prepare_interview` or `plan_project`. A missing posting or a failed request does not establish that an employer closed a job. Confirm the terms on the employer site. Output is limited to 12,000 characters of plain text and may omit sections or formatting.

@@ -1,6 +1,15 @@
 # Resume evidence review and interview practice
 
-Import these synchronous functions from `src/resume.js`. They work locally on supplied text and make no network calls. Use fictional examples when sharing inputs or outputs.
+Review the included fictional resume against a payments role, then generate interview drills.
+
+```sh
+node bin/mynextjob.js review_resume < examples/resume.json
+node bin/mynextjob.js prepare_interview < examples/resume.json
+```
+
+Both mynextjob tools work locally on supplied text. Their CLI and MCP inputs require a nonblank resume (up to 24,000 characters), a nonblank listing title and text (up to 160 and 12,000 characters respectively), and one to twelve nonblank criteria (up to 160 characters each). Use fictional examples when sharing inputs or outputs.
+
+The following synchronous functions are also available from `src/resume.js`.
 
 ```js
 import { prepareInterview, reviewResume } from './src/resume.js';
@@ -18,7 +27,7 @@ const review = reviewResume(input);
 const practice = prepareInterview(input);
 ```
 
-Supply strings for `resume`, `listing.title`, and `listing.text`. Empty source text is allowed. `criteria` is an array of nonblank phrases and may be empty. Use `|` between alternative phrasings of the same criterion. The listing title serves as a display label.
+When calling the functions directly, supply strings for `resume`, `listing.title`, and `listing.text`. Empty source text is allowed. `criteria` is an array of nonblank phrases and may be empty. Use `|` between alternative phrasings of the same criterion. The listing title serves as a display label.
 
 `reviewResume` returns `title`, `evidence`, and `questions`. Each evidence entry has a `criterion`, `listingQuote`, and `resumeQuote`. The function runs `rankEvidence` on each source independently and preserves criteria order. Each quote is a verbatim excerpt of its source. A value of `null` means the matcher found no positive phrase match. Each missing quote generates a `{ criterion, source, question }` entry, where `source` is `listing` or `resume`.
 

@@ -1,66 +1,102 @@
-# From an employer board to a practice interview
+# Get started with mynextjob
 
-[Back to the project](../README.md) · [Board IDs and limits](boards.md) · [Tracker](pipeline.md)
+mynextjob is an open-source job search toolkit built by 1597. The local toolkit runs with Node.js 22 or later. [Hosted version at mynextjob.work](https://mynextjob.work)
+
+[GitHub repository](https://github.com/1597-os/mynextjob) · [Tool reference](tools.md) · [Local tracker](pipeline.md)
 
 ## Terminal
 
-From the checkout, make a private copy of the fictional profile. Keep it outside the repository if you sync your project folder.
-
 ```sh
-mkdir -p .private
-cp examples/shortlist.json .private/me.json
+git clone https://github.com/1597-os/mynextjob.git
+cd mynextjob
+node bin/mynextjob.js --help
+node bin/mynextjob.js review_resume < examples/resume.json
 ```
 
-Edit the copy. Choose boards, short role keywords, a plain-text resume excerpt and criteria that matter to you. Leave out names and contact details. Run the search.
+The resume example is fictional and runs offline. Run `npm run demo` to compare two fictional roles, inspect location terms, and see a work sample and interview drills.
+
+To use the shorter `mynextjob` command, link it from the checkout.
 
 ```sh
+npm link
+mynextjob review_resume < examples/resume.json
+```
+
+## Search public boards and review a role
+
+```sh
+node bin/mynextjob.js search_boards < examples/search.json
+```
+
+This searches the public Stripe and Zoox boards for a sample phrase. Choose your own Greenhouse or Lever board slugs and search phrases. A search accepts one to five boards and up to 12 phrases and returns up to 20 listings across the boards. Check the diagnostics for partial results or unavailable boards. [Board IDs and limits](boards.md)
+
+To read a role, copy a result's exact `url` into the JSON input for `get_board_job`. Use its `listing` with `review_resume` or `prepare_interview`. [Read one posting](boards.md#read-one-posting)
+
+The shortlist example combines these steps. Make a private copy of the fictional profile and edit its boards, keywords, resume excerpt and criteria. Leave out names and contact details. Keep the file outside the checkout if you sync the project folder.
+
+```sh
+mkdir -m 700 -p .private
+cp examples/shortlist.json .private/me.json
 npm run shortlist -- .private/me.json
 ```
 
-Copy one exact posting URL from the output. Run the command below and paste it when prompted.
+When you find a role, paste its exact URL at the prompt to review that posting.
 
 ```sh
-read -r -p 'Posting URL: ' posting
+printf 'Posting URL: '
+IFS= read -r posting
 npm run shortlist -- .private/me.json "$posting"
 ```
 
-This refreshes the search and reads that posting. Look for an exact quote from your work beside each job requirement. Decide whether missing evidence deserves a better resume bullet or a small project. Practice the interview question out loud.
+The review shows what the posting asks for, what your resume supports and what to practice. If evidence is missing, check whether you have a real example before considering a proposed work sample.
 
 ## MCP clients
 
-The server speaks JSON-RPC over stdio. Install Node 22 or later on the machine running your client. Use the command in the README or adapt this client configuration.
+Run the command for your client from the checkout. The `mynextjob` server uses stdio and starts with `node src/server.js`.
+
+```sh
+# Claude Code
+claude mcp add --transport stdio mynextjob -- node "$PWD/src/server.js"
+
+# Codex
+codex mcp add mynextjob -- node "$PWD/src/server.js"
+```
+
+For clients that use an `mcpServers` configuration, use the checkout's absolute path.
 
 ```json
 {
   "mcpServers": {
-    "next-job": {
+    "mynextjob": {
       "command": "node",
-      "args": ["/absolute/path/to/find-your-next-job/src/server.js"]
+      "args": ["/absolute/path/to/mynextjob/src/server.js"]
     }
   }
 }
 ```
 
-Restart the client. Ask it to list tools for next-job. Eight tools should appear. For a private tracker on Linux or macOS, put an absolute path in the server configuration as an extra field beside `args` and restart.
+Restart the client and ask it to list tools for `mynextjob`. Eight tools are available by default. To enable `track_application` and `list_applications`, add `MYNEXTJOB_DATA_DIR` to the server environment and restart. [Tracker setup and examples](pipeline.md)
 
-```json
-"env": { "MYNEXTJOB_DATA_DIR": "/absolute/private/path/job-tracker" }
-```
+## Optional mynextjob advisor skill
 
-Two additional tools now appear. Ask to save a role, restart the client, then ask to list applications. The tracker is single-user. Do not expose this process on a public port or reuse its directory between users.
-
-## Your own machine or cloud VM
-
-Run the terminal commands on the machine where you want the data to live. An SSH client can also launch this MCP process over stdio. Use your own host alias and absolute paths. Configure SSH host verification and key authentication first.
+For Claude Code, copy the mynextjob advisor skill from the checkout and invoke `/opportunity-review` after connecting the `mynextjob` MCP server. [Skill source](../skills/opportunity-review/SKILL.md)
 
 ```sh
-claude mcp add --transport stdio next-job-remote -- ssh -T YOUR_HOST /absolute/path/to/node /absolute/path/to/find-your-next-job/src/server.js
+mkdir -p "$HOME/.claude/skills/opportunity-review"
+cp skills/opportunity-review/SKILL.md "$HOME/.claude/skills/opportunity-review/SKILL.md"
 ```
 
-With SSH, tool inputs and results travel to your machine. With an AI assistant, the client and its model may also receive what you share. Only the two board tools need external job sites. They send public board and job identifiers. Resume matching and keyword filtering run on the machine running the toolkit.
+## Run MCP over SSH
+
+Use your own SSH host alias and absolute paths on the remote machine. Configure SSH host verification and key authentication first.
+
+```sh
+claude mcp add --transport stdio mynextjob -- ssh -T YOUR_HOST /absolute/path/to/node /absolute/path/to/mynextjob/src/server.js
+```
+
+Tool inputs and results travel over SSH. The MCP client and its model may also receive what you share. The two board tools send public board and job identifiers to the board providers. Resume matching and keyword filtering run where the server runs. If you enable tracking, the tracker writes to the configured directory on that machine.
 
 ## Troubleshooting
 
-- No results? Check the board identifier and source status. Try a short title phrase and review the location yourself.
-- No connection? Run `node --version`, check absolute paths and restart the client. A silent server waiting on stdin is normal.
-- Want the optional advisor instructions? Copy [the skill](../skills/opportunity-review/SKILL.md) to `~/.claude/skills/opportunity-review/SKILL.md` and invoke `/opportunity-review`.
+- For empty searches, check the board identifier and diagnostic status. Try a short title phrase and review the location yourself.
+- For MCP connection issues, run `node --version`, check absolute paths and restart the client. A silent server waiting on stdin is normal.

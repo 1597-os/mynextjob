@@ -1,6 +1,16 @@
-# Tool reference
+# mynextjob tool reference
 
-[Back to the quickstart](../README.md)
+[Quickstart](quickstart.md)
+
+The CLI and MCP server accept the same tool names and JSON inputs. Run `node bin/mynextjob.js --help` to list available tools and `node bin/mynextjob.js plan_project --schema` to inspect a tool's inputs. Send one JSON object on standard input to call a tool.
+
+| Workflow | Tools |
+| --- | --- |
+| [Search public boards and read a role](boards.md) | `search_boards`, `get_board_job` |
+| [Explore teams using dated public evidence](architecture.md#without-a-posting) | `explore_companies` |
+| [Review resume evidence and practice](resume.md) | `review_resume`, `prepare_interview` |
+| Compare roles, check location terms and plan a work sample | `compare_opportunities`, `check_work_location`, `plan_project` |
+| [Track applications locally](pipeline.md) | `track_application`, `list_applications` |
 
 ## Compare opportunities
 
@@ -60,4 +70,4 @@ This English-language heuristic surfaces evidence for review. It distinguishes a
 
 ## Input limits
 
-Listing text and work evidence each accept up to 12,000 characters. Titles and criterion phrases accept up to 160 characters. The goal accepts up to 240 characters. Supply up to 20 skills of up to 80 characters each. Use tool discovery for the input schemas.
+Listing text and work evidence each accept up to 12,000 characters. Titles and criterion phrases accept up to 160 characters. The project goal and work location label each accept up to 240 characters. Supply up to 20 skills of up to 80 characters each. Use tool discovery for the input schemas.

@@ -1,12 +1,59 @@
-# Local application tracker
+# Local application tracker in mynextjob
 
-The tracker is disabled by default. To enable it on a POSIX system, set
-`MYNEXTJOB_DATA_DIR` in the Node 22 process environment to an absolute path
-inside a directory you control. For example, set it to
-`"$HOME/.local/share/mynextjob-pipeline"` when launching the MCP host. The
-tracker creates the directory on the first valid save. An existing data
-directory must be owned by the current user and private (use mode `0700`).
-Use a dedicated directory whose parent directories are trusted.
+The tracker is disabled by default. On Linux or macOS, set
+`MYNEXTJOB_DATA_DIR` in the Node process environment to an absolute path
+inside a directory you control. mynextjob creates the data directory on the first
+valid save. An existing directory must be owned by the current user and private
+(use mode `0700`). Use a dedicated directory with trusted parent directories.
+
+## Track from the terminal
+
+Run these commands from the checkout in a shell dedicated to trying the tracker.
+The temporary directory keeps the fictional record separate from your own data.
+
+```sh
+export MYNEXTJOB_DATA_DIR="$(mktemp -d)"
+node bin/mynextjob.js track_application <<'JSON'
+{
+  "company": "Example Workshop",
+  "role": "Sample Analyst",
+  "stage": "saved",
+  "note": "Review the sample brief",
+  "followUp": "2028-02-29"
+}
+JSON
+node bin/mynextjob.js list_applications
+```
+
+For real records, set `MYNEXTJOB_DATA_DIR` to the same private location each
+time, such as `"$HOME/.local/share/mynextjob-pipeline"`. If you used tracking
+before the rename, keep pointing to your existing data directory to retain access
+to those records.
+
+## Track from an MCP client
+
+Add the environment setting to your client's `mynextjob` server configuration.
+Replace both example paths with absolute paths on the machine running Node.
+
+```json
+{
+  "mcpServers": {
+    "mynextjob": {
+      "command": "node",
+      "args": ["/absolute/path/to/mynextjob/src/server.js"],
+      "env": {
+        "MYNEXTJOB_DATA_DIR": "/absolute/private/path/mynextjob-pipeline"
+      }
+    }
+  }
+}
+```
+
+Restart the client to expose `track_application` and `list_applications`.
+Ask it to save a fictional role at stage `saved`, then ask it to list the
+records and confirm the stage and follow-up date. When updating a record, include
+any note or follow-up date you want to keep. Saving a record changes only the
+local tracker. Use one tracker per user.
 
 ## API
 
@@ -18,7 +65,7 @@ import { listApplications, trackApplication } from './src/pipeline.js';
 const application = trackApplication({
   company: 'Example Workshop',
   role: 'Sample Analyst',
-  stage: 'applied',
+  stage: 'saved',
   note: 'Review the sample brief',
   followUp: '2028-02-29',
 });
@@ -45,8 +92,6 @@ The tracker writes one plaintext JSON file per company and role with mode
 `0600`. Saves replace records atomically. If two saves target the same record,
 the last replacement wins. The module makes no network calls, uses no
 providers, and logs no application data. Keep notes free of personal data and
-secrets. The calling MCP client receives
-the returned records.
+secrets. The calling MCP client receives the returned records.
 
-Run the tracker and existing tests together with
-`node --test test/checks.js test/pipeline.test.js`.
+Run the tracker tests with `node --test test/pipeline.test.js` or the full suite with `npm test`.
