@@ -1,16 +1,42 @@
 {
-  "name": "opportunity-workbench",
-  "version": "0.1.0",
+  "name": "find-your-next-job",
+  "version": "0.2.0",
   "private": true,
   "license": "MIT",
-  "description": "Local MCP tools for comparing pasted opportunity listings and planning work samples",
+  "description": "Search public boards, review resume evidence and practice interviews with local MCP tools or the terminal.",
   "type": "module",
   "engines": {
     "node": ">=22"
   },
   "scripts": {
     "start": "node src/server.js",
-    "test": "node --test test/checks.js",
-    "demo": "node examples/demo.js"
-  }
+    "test": "node --test test/*.js",
+    "demo": "node examples/demo.js",
+    "shortlist": "node examples/shortlist.js"
+  },
+  "bin": {
+    "jobs": "./bin/jobs.js"
+  },
+  "repository": "github:1597-os/find-your-next-job",
+  "keywords": [
+    "mcp",
+    "job-search",
+    "resume",
+    "interview",
+    "career-tools"
+  ],
+  "files": [
+    "bin/jobs.js",
+    "src/*.js",
+    "skills/opportunity-review/SKILL.md",
+    "docs/*.md",
+    "docs/cover.svg",
+    "examples/*.js",
+    "examples/companies.json",
+    "examples/resume.json",
+    "examples/search.json",
+    "examples/shortlist.json",
+    "test/*.js",
+    "CONTRIBUTING.md"
+  ]
 }
