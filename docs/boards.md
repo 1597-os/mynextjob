@@ -1,12 +1,22 @@
 # Public job board discovery
 
-`src/boards.js` provides a Node 22 ESM adapter for an explicit discovery tool call. The caller supplies board identifiers and optional search phrases. The CLI and MCP tool require at least one board. The JavaScript adapter accepts an empty board list and returns an empty result. The adapter has no background activity and stores no postings or search history. Use the `search_boards` MCP tool or run the bundled search from the mynextjob checkout.
+`src/boards.js` provides a Node 22 ESM adapter for an explicit discovery tool call. The caller supplies board identifiers and optional search phrases. The CLI and MCP tool require at least one board. The JavaScript adapter accepts an empty board list and returns an empty result. The adapter has no background activity and stores no postings or search history. Use the `search_boards` MCP tool or paste this example into a POSIX shell.
 
 ```sh
-node bin/mynextjob.js search_boards < examples/search.json
+npx -y mynextjob search_boards <<'JSON'
+{
+  "boards": [
+    "greenhouse:stripe",
+    "lever:zoox"
+  ],
+  "keywords": [
+    "software engineer"
+  ]
+}
+JSON
 ```
 
-The lower-level JavaScript adapter is also available to callers in the checkout.
+From a development checkout, use `node bin/mynextjob.js search_boards < examples/search.json` or import the lower-level JavaScript adapter.
 
 ```js
 import { searchBoards } from './src/boards.js';
@@ -50,7 +60,7 @@ The default tests use fictional postings. The opt-in shape check fetches the pub
 Use `get_board_job` with the exact `url` string returned by `search_boards`. Replace the sample URL below with the result you selected.
 
 ```sh
-node bin/mynextjob.js get_board_job <<'JSON'
+npx -y mynextjob get_board_job <<'JSON'
 {"url":"https://job-boards.greenhouse.io/example/jobs/123"}
 JSON
 ```

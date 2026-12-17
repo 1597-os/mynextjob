@@ -8,12 +8,12 @@ valid save. An existing directory must be owned by the current user and private
 
 ## Track from the terminal
 
-Run these commands from the checkout in a shell dedicated to trying the tracker.
+Run these commands in a POSIX shell dedicated to trying the tracker.
 The temporary directory keeps the fictional record separate from your own data.
 
 ```sh
 export MYNEXTJOB_DATA_DIR="$(mktemp -d)"
-node bin/mynextjob.js track_application <<'JSON'
+npx -y mynextjob track_application <<'JSON'
 {
   "company": "Example Workshop",
   "role": "Sample Analyst",
@@ -22,7 +22,7 @@ node bin/mynextjob.js track_application <<'JSON'
   "followUp": "2028-02-29"
 }
 JSON
-node bin/mynextjob.js list_applications
+npx -y mynextjob list_applications
 ```
 
 For real records, set `MYNEXTJOB_DATA_DIR` to the same private location each
@@ -32,15 +32,18 @@ to those records.
 
 ## Track from an MCP client
 
-Add the environment setting to your client's `mynextjob` server configuration.
-Replace both example paths with absolute paths on the machine running Node.
+Add `MYNEXTJOB_DATA_DIR` to the environment of the `mynextjob` server process. Use the same absolute private path for any client that needs to read your existing records. Replace the example path with a directory on the machine running Node. [Base MCP setup](quickstart.md#mcp-clients)
+
+### Claude Desktop
+
+In the existing `mynextjob` entry, add the `env` field beside `command` and `args`. Preserve entries for other servers.
 
 ```json
 {
   "mcpServers": {
     "mynextjob": {
-      "command": "node",
-      "args": ["/absolute/path/to/mynextjob/src/server.js"],
+      "command": "npx",
+      "args": ["-y", "mynextjob", "mcp"],
       "env": {
         "MYNEXTJOB_DATA_DIR": "/absolute/private/path/mynextjob-pipeline"
       }
@@ -48,6 +51,25 @@ Replace both example paths with absolute paths on the machine running Node.
   }
 }
 ```
+
+### Claude Code
+
+When registering the server, pass the tracker directory with `--env`. If the server already exists, update that registration in its current scope so there is one `mynextjob` entry.
+
+```sh
+claude mcp add --env "MYNEXTJOB_DATA_DIR=$HOME/.local/share/mynextjob-pipeline" --transport stdio mynextjob -- npx -y mynextjob mcp
+```
+
+### Codex
+
+Add the environment table below to your existing `mynextjob` configuration. Replace the path with an absolute path owned by your user.
+
+```toml
+[mcp_servers.mynextjob.env]
+MYNEXTJOB_DATA_DIR = "/absolute/private/path/mynextjob-pipeline"
+```
+
+### Verify tracking
 
 Restart the client to expose `track_application` and `list_applications`.
 Ask it to save a fictional role at stage `saved`, then ask it to list the

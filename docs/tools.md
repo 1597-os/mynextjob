@@ -2,7 +2,7 @@
 
 [Quickstart](quickstart.md)
 
-The CLI and MCP server accept the same tool names and JSON inputs. Run `node bin/mynextjob.js --help` to list available tools and `node bin/mynextjob.js plan_project --schema` to inspect a tool's inputs. Send one JSON object on standard input to call a tool.
+The CLI and MCP server accept the same tool names and JSON inputs. Run `npx -y mynextjob --help` to list available tools and `npx -y mynextjob plan_project --schema` to inspect a tool's inputs. Send one JSON object on standard input to call a tool. [Copy-pastable resume review](resume.md)
 
 | Workflow | Tools |
 | --- | --- |

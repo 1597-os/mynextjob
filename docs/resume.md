@@ -1,11 +1,24 @@
 # Resume evidence review and interview practice
 
-Review the included fictional resume against a payments role, then generate interview drills.
+Review a fictional resume against a payments role with this POSIX shell example.
 
 ```sh
-node bin/mynextjob.js review_resume < examples/resume.json
-node bin/mynextjob.js prepare_interview < examples/resume.json
+npx -y mynextjob review_resume <<'JSON'
+{
+  "resume": "I built checkout APIs in Go and investigated duplicate payments.",
+  "listing": {
+    "title": "Payments engineer",
+    "text": "Build payment APIs in Go. Reduce tail latency for checkout."
+  },
+  "criteria": [
+    "Go",
+    "tail latency"
+  ]
+}
+JSON
 ```
+
+Use the same JSON with `npx -y mynextjob prepare_interview` to generate interview drills. From a development checkout, use `node bin/mynextjob.js review_resume < examples/resume.json` or `node bin/mynextjob.js prepare_interview < examples/resume.json`.
 
 Both mynextjob tools work locally on supplied text. Their CLI and MCP inputs require a nonblank resume (up to 24,000 characters), a nonblank listing title and text (up to 160 and 12,000 characters respectively), and one to twelve nonblank criteria (up to 160 characters each). Use fictional examples when sharing inputs or outputs.
 

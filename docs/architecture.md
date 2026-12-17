@@ -4,7 +4,7 @@
 
 ```mermaid
 flowchart TB
-  A[Claude Code or Codex] -->|stdio| S[mynextjob MCP server]
+  A[Claude Code, Claude Desktop or Codex] -->|stdio| S[mynextjob MCP server]
   S --> T[Tool schemas and handlers]
   B[mynextjob CLI] --> T
   T --> C[Local evidence review]
@@ -16,7 +16,7 @@ flowchart TB
   G --> R
 ```
 
-[server.js](../src/server.js) handles MCP initialization, tool discovery and calls. [tools.js](../src/tools.js) validates arguments and routes requests. Run `node bin/mynextjob.js --help` to inspect the registered tools or `node bin/mynextjob.js review_resume --schema` for a JSON contract.
+[server.js](../src/server.js) handles MCP initialization, tool discovery and calls. [tools.js](../src/tools.js) validates arguments and routes requests. Run `npx -y mynextjob --help` to inspect the registered tools, or `npx -y mynextjob review_resume --schema` for a JSON contract. [MCP setup](quickstart.md#mcp-clients)
 
 ## What the score means
 
@@ -27,7 +27,23 @@ Comparison measures the fraction of criteria with a supporting phrase. Resume re
 ## Without a posting
 
 ```sh
-node bin/mynextjob.js explore_companies < examples/companies.json
+npx -y mynextjob explore_companies <<'JSON'
+{
+  "resume": "I measured tail latency for image inference and shipped a tracing library.",
+  "criteria": [
+    "tail latency",
+    "streaming audio"
+  ],
+  "signals": [
+    {
+      "company": "Example Voice",
+      "url": "https://example.org/research",
+      "date": "2026-01-15",
+      "text": "Our streaming audio team is reducing tail latency on mobile devices."
+    }
+  ]
+}
+JSON
 ```
 
 A fictional image inference researcher and a voice team both mention tail latency. The tool returns the quotes, publication age and URL. The assistant can ask whether speech infrastructure is interesting and who owns the problem.

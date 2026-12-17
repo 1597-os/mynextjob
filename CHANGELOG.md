@@ -1,5 +1,10 @@
 # mynextjob release notes
 
+## 0.4.0
+
+- Run the toolkit from npm with Node.js 22 or later. `npx -y mynextjob demo` compares fictional roles locally, and `npx -y mynextjob shortlist` searches public employer boards.
+- Use `npx -y mynextjob mcp` to start the local stdio server for Claude Code, Claude Desktop or Codex under the `mynextjob` alias.
+
 ## 0.3.0 · mynextjob
 
 - The open-source toolkit is now **mynextjob**, built by 1597. Find the toolkit at [1597-os/mynextjob](https://github.com/1597-os/mynextjob) and the hosted app at [mynextjob.work](https://mynextjob.work).
