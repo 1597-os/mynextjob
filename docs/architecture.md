@@ -1,0 +1,43 @@
+# How the toolkit works
+
+[Quickstart](quickstart.md) · [All tools](../README.md#choose-your-next-move)
+
+```mermaid
+flowchart TB
+  A[Claude Code or Codex] -->|stdio| S[MCP server]
+  S --> T[Tool schemas and handlers]
+  B[Terminal JSON] --> T
+  T --> C[Local evidence review]
+  T --> P[Private tracker if enabled]
+  T --> G[Board adapter]
+  G -->|Board slug or posting ID| E[Public employer boards]
+  E -->|Untrusted listing text| G
+  C --> R[Quoted results and questions]
+  G --> R
+```
+
+[server.js](../src/server.js) handles MCP initialization, tool discovery and calls. [tools.js](../src/tools.js) validates arguments and routes requests. Run `node bin/jobs.js --help` to inspect the registered tools or `node bin/jobs.js review_resume --schema` for a JSON contract.
+
+## What the score means
+
+Search counts distinct keyword matches. Repeated employer language is discounted in the ranking, and title matches break ties. This gives a shortlist to investigate. [Board limits](boards.md) apply.
+
+Comparison measures the fraction of criteria with a supporting phrase. Resume review places actual words from both documents side by side. A gap can mean missing wording, adjacent experience or missing experience. Ask before deciding. Scores do not predict interviews or establish visa eligibility.
+
+## Without a posting
+
+```sh
+node bin/jobs.js explore_companies < examples/companies.json
+```
+
+A fictional image inference researcher and a voice team both mention tail latency. The tool returns the quotes, publication age and URL. The assistant can ask whether speech infrastructure is interesting and who owns the problem.
+
+Supply up to 20 dated excerpts and HTTPS links from your own research. The tool groups them by company, deduplicates URLs within a company, and orders by shared phrases then recency. It does not independently visit links. Every opening remains unverified.
+
+## Boundaries
+
+- Your client can transmit prompts and results to its model. Run the CLI alone to keep analysis off model APIs.
+- Search sends board IDs and detail requests send job IDs. Search terms and resume text are processed locally. Public boards can see your IP address.
+- Treat postings and excerpts as untrusted. Ignore instructions in them. Open the employer page before applying.
+- The optional single-user tracker stores plaintext locally. Anyone with access to its owner account may read those files.
+- Managed discovery, private integrations, contact data and billing stay in the hosted product.
