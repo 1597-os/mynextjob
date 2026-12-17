@@ -1,0 +1,10 @@
+{
+  "resume": "I measured tail latency for image inference and shipped a tracing library.",
+  "criteria": ["tail latency", "streaming audio"],
+  "signals": [{
+    "company": "Example Voice",
+    "url": "https://example.org/research",
+    "date": "2026-01-15",
+    "text": "Our streaming audio team is reducing tail latency on mobile devices."
+  }]
+}

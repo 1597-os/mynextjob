@@ -1,0 +1,8 @@
+{
+  "resume": "I built checkout APIs in Go and investigated duplicate payments.",
+  "listing": {
+    "title": "Payments engineer",
+    "text": "Build payment APIs in Go. Reduce tail latency for checkout."
+  },
+  "criteria": ["Go", "tail latency"]
+}

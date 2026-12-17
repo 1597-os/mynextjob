@@ -1,0 +1,6 @@
+{
+  "boards": ["greenhouse:stripe", "lever:zoox"],
+  "keywords": ["software engineer"],
+  "resume": "Software engineer who built payments dashboards and tested checkout flows in Python.",
+  "criteria": ["software engineer", "Python", "payments"]
+}
