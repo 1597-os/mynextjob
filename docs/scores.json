@@ -1,0 +1,82 @@
+[
+  {
+    "role": "Backend Engineer",
+    "replay": 6,
+    "full": "11 11 11 11 11 11 11 11 11 11",
+    "excerpts": "11 11 11 11 11 11 11 11 11 11",
+    "prior": "11 11 11 11 00 11 00 11 11 11",
+    "international": 0
+  },
+  {
+    "role": "Data Engineer",
+    "replay": 8,
+    "full": "11 11 11 11 11 11 11 11 11 11",
+    "excerpts": "11 11 11 11 11 11 11 11 11 11",
+    "prior": "11 01 11 11 11 11 11 11 11 11",
+    "international": 2
+  },
+  {
+    "role": "Frontend Engineer",
+    "replay": 5,
+    "full": "11 11 11 11 11 11 11 11 11 11",
+    "excerpts": "11 11 11 11 11 11 11 11 11 11",
+    "prior": "11 11 11 11 11 11 00 11 11 11",
+    "international": 1
+  },
+  {
+    "role": "Machine Learning Engineer",
+    "replay": 10,
+    "full": "11 11 11 11 11 11 11 11 11 11",
+    "excerpts": "11 11 11 11 11 11 11 11 11 11",
+    "prior": "11 11 11 11 11 11 11 11 11 11",
+    "international": 2
+  },
+  {
+    "role": "Product Designer",
+    "replay": 9,
+    "full": "11 11 11 11 11 11 11 11 11 11",
+    "excerpts": "11 11 11 11 11 11 11 11 11 11",
+    "prior": "11 11 11 11 00 11 11 11 11 00",
+    "international": 3
+  },
+  {
+    "role": "Product Manager",
+    "replay": 10,
+    "full": "11 11 11 11 11 11 11 11 11 11",
+    "excerpts": "11 11 11 11 11 11 11 11 11 11",
+    "prior": "11 11 11 11 11 11 11 11 11 11",
+    "international": 3
+  },
+  {
+    "role": "Senior Full Stack Engineer",
+    "replay": 7,
+    "full": "11 11 00 11 11 11 00 11 11 10",
+    "excerpts": "11 11 11 11 11 11 01 11 11 11",
+    "prior": "11 11 00 11 11 00 00 11 10 11",
+    "international": 0
+  },
+  {
+    "role": "Site Reliability Engineer",
+    "replay": 9,
+    "full": "11 11 11 11 11 11 11 11 11 11",
+    "excerpts": "11 11 11 11 11 11 11 11 11 11",
+    "prior": "11 11 11 11 11 01 11 11 11 11",
+    "international": 1
+  },
+  {
+    "role": "Technical Writer",
+    "replay": 4,
+    "full": "11 11 11 11 11 11 11 01 01 00",
+    "excerpts": "11 11 11 11 11 11 11 11 11 00",
+    "prior": "01 11 11 11 11 11 11 00 01 00",
+    "international": 1
+  },
+  {
+    "role": "iOS Engineer",
+    "replay": 8,
+    "full": "11 11 11 11 11 11 11 11 11 11",
+    "excerpts": "11 11 11 11 11 11 11 11 11 11",
+    "prior": "11 11 11 11 11 00 11 11 01 11",
+    "international": 1
+  }
+]

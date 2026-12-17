@@ -1,10 +1,12 @@
 # mynextjob
 
-**Find roles you can take and walk into the interview with proof.**
+**Find teams worth approaching. Show them work that fits.**
+
+Search public job boards with Claude or Codex, check where you can work, and turn a gap in your resume into a project you can demo.
 
 Free, open-source toolkit by 1597. Requires Node.js 22 or later.
 
-[Hosted app](https://mynextjob.work) · [Quickstart](#quickstart) · [Tools and workflow](#tools-and-workflow) · [MIT license](https://github.com/1597-os/mynextjob/blob/main/LICENSE)
+[Hosted app](https://mynextjob.work) · [Quickstart](#quickstart) · [Tools and workflow](#tools-and-workflow) · [Benchmarks](#search-benchmarks) · [MIT license](https://github.com/1597-os/mynextjob/blob/main/LICENSE)
 
 ## Quickstart
 
@@ -19,6 +21,18 @@ Try this in Claude Code.
 > Search Stripe’s Greenhouse board for backend roles. Quote any location restrictions on a promising role and flag anything unclear. Compare the role with this resume excerpt and give me one interview question to practice.
 >
 > I built checkout APIs in Go and investigated duplicate payments.
+
+## Find a team before it posts a job
+
+You improved checkout reliability. A startup writes about retrying failed payouts. Is that enough to start a conversation?
+
+Give Claude a dated engineering post, its URL and a short description of your work. Try this prompt.
+
+> Use `explore_companies` to check where my experience overlaps with this team's problem. Quote the evidence. Suggest one small demo I could build and one question for the engineering lead. Keep hiring status separate.
+
+A useful demo might replay a failed payout twice and show that the recipient gets paid once. A technical post gives you a reason to reach out. Only an opening or direct confirmation establishes that the team is hiring.
+
+[Try a complete example](https://github.com/1597-os/mynextjob/blob/main/docs/architecture.md#without-a-posting)
 
 ## See what changes
 
@@ -85,6 +99,28 @@ The CLI and MCP server run locally. Board search contacts public job sites, and 
 
 On Linux or macOS, set `MYNEXTJOB_DATA_DIR` to an absolute private directory to enable the local tracker. [Tracker setup](https://github.com/1597-os/mynextjob/blob/main/docs/pipeline.md).
 
-Use the hosted app for managed job search, hiring contacts, and an application pipeline. [mynextjob.work](https://mynextjob.work)
+## Local or hosted?
+
+| | Local toolkit | [Hosted beta](https://mynextjob.work/jobos/start) |
+|---|---|---|
+| Where to start | Choose employer boards or bring a posting | Tell Claude your goals and work constraints |
+| Company research | Compare public evidence you supply | Discover teams and inspect the reasons for each suggestion |
+| Outreach | Prepare a work sample and track applications locally | Look up contacts with an active pass and track replies and interviews online |
+
+Claude can draft a note. You decide whether to send it.
+
+## Search benchmarks
+
+Can we find ten relevant openings at ten different employers for each person? We tested ten scenarios on December 16, 2026.
+
+| Internal experiment | Scenarios with all ten |
+|---|---:|
+| Replay of earlier search results | 2/10 |
+| Assisted research with extra searches and full-description review | 8/10 |
+| Separate search requiring international hiring evidence | 0/10 |
+
+These experiments used different methods. The assisted result required extra research outside the app. We have yet to measure how often a new user gets ten matches in one search or how well we identify teams without openings.
+
+[Inspect the results by role and check the math](https://github.com/1597-os/mynextjob/blob/main/docs/benchmarks.md)
 
 [Source](https://github.com/1597-os/mynextjob) · [Changelog](https://github.com/1597-os/mynextjob/blob/main/CHANGELOG.md)
