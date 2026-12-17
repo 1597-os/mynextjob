@@ -1,75 +1,91 @@
-![mynextjob Community. Which job is worth your weekend? The example listing says remote worldwide, then limits hiring to France.](docs/cover.svg)
-
+<h1 align="center">Find Your Next Job</h1>
+<p align="center">An open-source job search toolkit for Claude Code, Codex and your terminal.</p>
 <p align="center">
-  <a href="#try-it-in-your-terminal"><b>Run the demo</b></a> ·
-  <a href="#connect-your-assistant">Connect Claude</a> ·
-  <a href="docs/tools.md">Tool reference</a> ·
-  <a href="https://mynextjob.work">Find live jobs</a>
+  <a href="docs/quickstart.md">Quickstart</a> ·
+  <a href="#choose-your-next-move">Tools</a> ·
+  <a href="docs/architecture.md">How it works</a> ·
+  <a href="https://mynextjob.work">Hosted version</a> ·
+  <a href="LICENSE">MIT</a>
 </p>
 
-# mynextjob Community
+![A remote job ad says worldwide, then limits hiring to France. Find the catch before applying.](docs/cover.svg)
 
-**Paste two job listings. Find the catch. Pick one thing worth building.**
+**Bring your resume. Search real company boards. Decide where to apply and what to show.** Run it free on your machine with Node.js 22+. Your AI client or cloud host may charge separately.
 
-Give your AI assistant the work you want to do and the places you can work from. These three local MCP tools pull out the employer’s exact words, flag restrictions and suggest a work sample you can show in an interview.
-
-## Try it in your terminal
-
-With **Node.js 22+** and Git, run the example offline after cloning. No install, account, API key or AI subscription required.
+## Try a real search
 
 ```sh
-git clone https://github.com/1597-os/mynextjob-community.git
-cd mynextjob-community
-npm run demo
+git clone https://github.com/1597-os/find-your-next-job.git
+cd find-your-next-job
+npm run shortlist
 ```
 
-### One search, two very different roles
+This reads public Stripe and Zoox postings. [Choose your own boards and review one role](docs/quickstart.md) or run `npm run demo` for a fictional example offline.
 
-Imagine you work in Go, live in India and want to improve checkout performance. Both fictional jobs say remote. Here’s what the [runnable example](examples/demo.js) finds.
+### Connect your assistant
 
-| | Payments engineer | Platform engineer |
-|---|---|---|
-| What matches? | Go and tail latency | Go only |
-| Where can I work? | “You can work from anywhere in the world.” | “We hire only in France.” |
-| Visa sponsorship | Unstated | Explicitly unavailable |
-| Where to spend time | Look at the checkout problem | Check the location limit before applying |
-
-**Already worked on slow checkouts?** Bring a concrete example of what you changed and how you measured it. If you need a work sample, the demo proposes a latency benchmark. Add 50 ms to processing time and show whether your trace identifies the right bottleneck.
-
-## Connect your assistant
-
-From the cloned folder, add the server to Claude Code.
+Run **one** command from the cloned folder.
 
 ```sh
-claude mcp add --transport stdio opportunity-workbench -- node "$PWD/src/server.js"
+# Claude Code
+claude mcp add --transport stdio next-job -- node "$PWD/src/server.js"
+
+# Codex
+codex mcp add next-job -- node "$PWD/src/server.js"
 ```
 
-For other MCP clients, use `node` as the command and the absolute path to `src/server.js` as its argument. The server waits for messages on stdin. You can also install the [optional Claude skill](skills/opportunity-review/SKILL.md) using the [skill setup guide](https://code.claude.com/docs/en/skills).
+Restart the client, share your resume as text and try this.
 
-Paste the listings with a request like this.
+> I build payment APIs in Go. I live in India. Search Stripe’s Greenhouse board for backend roles. Quote the location rules and ask whether I’d consider adjacent work. Pick one role and show me what my resume already proves. Ask before suggesting a project.
 
-> I’m based in India and work on payments. Which roles mention Go and latency? Quote any restrictions on where I can work. Ask what I’ve already shipped before suggesting a weekend project.
+[Other MCP clients and SSH](docs/quickstart.md) · [Claude advisor skill](skills/opportunity-review/SKILL.md) · [Command line](bin/jobs.js)
 
-## What’s in the box
+## Choose your next move
 
-| Tool | What you get |
+```mermaid
+flowchart LR
+  A[Your resume] --> B{Where to start?}
+  B --> C[Open jobs]
+  B --> D[Teams doing similar work]
+  C --> E[Check location and evidence]
+  E --> F{Have an example?}
+  F -->|Yes| G[Practice the interview]
+  F -->|Gap| H[Build a work sample]
+  H --> G
+  D --> I[Research the team]
+  I --> J[Track next steps]
+  G --> J
+```
+
+| Your question | MCP tools |
 |---|---|
-| [compare_opportunities](docs/tools.md#compare-opportunities) | Compare up to 12 listings against your criteria, with supporting quotes and gaps. |
-| [check_work_location](docs/tools.md#check-sponsorship-and-remote-restrictions) | Surface sponsorship offers, conditions, refusals and conflicting remote terms. |
-| [plan_project](docs/tools.md#plan-a-project) | Turn one requirement into a project with sample data, a validation check and a demo plan. |
+| Who has an opening? | [search_boards · get_board_job](docs/boards.md) |
+| Who works on problems like mine? | [explore_companies](docs/architecture.md#without-a-posting) |
+| Can I work from here? Which role fits? | [check_work_location · compare_opportunities](docs/tools.md) |
+| What can I prove? | [review_resume · prepare_interview](docs/resume.md) |
+| What could I build this weekend? | [plan_project](docs/tools.md#plan-a-project) |
+| Who should I follow up with? | [track_application · list_applications](docs/pipeline.md) · opt-in |
 
-These tools use English phrase matching. A score measures phrase coverage. It cannot predict an interview or determine visa eligibility. Check conflicting terms with the employer.
+### See the evidence
 
-### What stays local?
+Run `node bin/jobs.js review_resume < examples/resume.json`. Here’s the result in plain English.
 
-The [MCP server](src/server.js) processes supplied text in memory. It makes no network requests, saves no inputs and sends no messages. Your AI client still receives the text you share. Check its data settings before pasting personal information.
+| Requirement | Employer says | Your resume says |
+|---|---|---|
+| Go | “Build payment APIs in Go.” | “I built checkout APIs in Go and investigated duplicate payments.” |
+| Tail latency | “Reduce tail latency for checkout.” | No matching excerpt. Have you measured slow requests before? |
 
-The [hosted product](https://mynextjob.work) handles live job discovery, company research and hiring contacts separately. This repository contains the complete local toolkit. The hosted backend is private.
+Already did the work? Tell that story. Otherwise, [try the example project](examples/demo.js) and show how you traced a 50 ms slowdown.
 
-## Help catch the next misleading listing
+## Run it yourself or use mynextjob
 
-Found a phrase that fools the checker? [Open an issue](https://github.com/1597-os/mynextjob-community/issues/new) with a fictional sentence, what you expected and what you got. Leave out names, resumes and contact details.
+| | Self-hosted | [mynextjob.work](https://mynextjob.work) |
+|---|---|---|
+| Discovery | Choose public boards and supply research | Managed search across more sources |
+| People | Research a team with your assistant | Hiring contact discovery |
+| Tracking | Private files on your machine | Sign in to your hosted pipeline |
+| Maintenance | Pull updates yourself | We run the service |
 
-Run `npm test` to exercise the [offline tests](test/checks.js), including calls through the MCP server. See the [tool reference](docs/tools.md) for input formats and limits.
+Eight tools work by default. Two more appear when you [enable the local tracker](docs/quickstart.md#mcp-clients) on Linux or macOS. Only board search and posting retrieval contact external sites. Your assistant sees what you share. The toolkit never submits applications or sends messages.
 
-[MIT license](LICENSE) · [Model Context Protocol](https://modelcontextprotocol.io/)
+**Contribute** · [Run the tests, add a board or improve the evidence checks](CONTRIBUTING.md). Please use fictional resumes in issues and examples.
