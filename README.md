@@ -54,6 +54,22 @@ npx -y mynextjob shortlist
 
 `demo` runs the fictional comparison locally. `shortlist` searches public Stripe and Zoox postings. [Choose your own boards](https://github.com/1597-os/mynextjob/blob/main/docs/boards.md).
 
+## Connect ChatGPT
+
+Use the hosted beta in a workspace that supports [custom MCP servers](https://developers.openai.com/api/docs/guides/custom-mcp-server). Open ChatGPT Plugins, choose **+ → Add custom MCP server**, and enter the following settings.
+
+| Setting | Value |
+|---|---|
+| Name | mynextjob |
+| Server URL | `https://mynextjob.work/jobos/mcp` |
+| Authentication | OAuth with dynamic registration |
+
+Sign in with Google, select mynextjob in a conversation and try this request.
+
+> I’ve built Python APIs and Kafka consumers. Find teams solving integration problems even if they haven’t posted a job. Use free sources only. For each team, quote the evidence and suggest a small demo with a measurable test. Mark hiring and location as unknown unless confirmed.
+
+This connects to the hosted service. The local commands above run the separate open-source toolkit.
+
 ## Other MCP clients
 
 <details>
@@ -119,7 +135,9 @@ Can we find ten relevant openings at ten different employers for each person? We
 | Assisted research with extra searches and full-description review | 8/10 |
 | Separate search requiring international hiring evidence | 0/10 |
 
-These experiments used different methods. The assisted result required extra research outside the app. We have yet to measure how often a new user gets ten matches in one search or how well we identify teams without openings.
+These experiments used different methods. The assisted result required extra research outside the app. We have yet to measure how often a new user gets ten matches in one search.
+
+**Companies without a job posting.** We also tested whether an advisor could find teams worth approaching using product descriptions alone. Six of ten scenarios got ten accepted leads on the first pass. After multiple rounds of research and reviewer feedback, all ten did. [See how we graded the approaches](https://github.com/1597-os/mynextjob/blob/main/docs/benchmarks.md#company-discovery).
 
 [Inspect the results by role and check the math](https://github.com/1597-os/mynextjob/blob/main/docs/benchmarks.md)
 

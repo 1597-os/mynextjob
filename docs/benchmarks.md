@@ -49,4 +49,23 @@ For each assisted selection, the two digits are reviewer votes. Only `11` passes
 
 ## What remains unmeasured
 
-These tests cover openings. They do not measure the success of the npm package or the hosted first conversation, outreach replies, interviews or offers. A separate startup test needs to check whether a team works on a relevant problem, whether a dated source supports that claim, and whether there is a credible person to approach. We will count those leads separately from confirmed openings.
+These tests cover openings. They do not measure the success of the npm package or the hosted first conversation, outreach replies, interviews or offers.
+
+## Company discovery
+
+December 17, 2026 · Same ten scenarios · No job listings
+
+We gave Claude Code (Sonnet) an isolated MCP search tool with 4,317 public company descriptions and empty job tables. It chose search terms, evaluated company evidence and proposed work samples. Each reviewer saw the relevant work experience, company description and proposed contribution. Both independent model reviewers had to agree that a documented product fact connected to demonstrated work and a concrete contribution. We counted each domain once per scenario.
+
+| Stage | Accepted slots | Complete lists |
+|---|---:|---:|
+| First MCP searches | 89/100 | 6/10 |
+| Wider searches | 92/100 | 5/10 |
+| Review proposals | 96/100 | 6/10 |
+| Pair company quotes with stated skills and search again for gaps | 95/100 | 6/10 |
+| Check whether each proposal addresses a distinctive workflow | 94/100 | 5/10 |
+| Revise six options using feedback and regrade every lead | 100/100 | 10/10 |
+
+A generic HTTP demo, for example, left out why a mobile release team would care. A stronger proposal tested the integration at the point where a build becomes available to testers.
+
+The last round used earlier reviewer feedback and a fresh pair of graders. Those reviewers do not run in ordinary chats. The test reused the same profiles, and later stages reused earlier search results. It measures assisted product fit only. Hiring, work authorization, named contacts, replies and interviews were outside this test. We have yet to test ChatGPT’s recommendation quality.
