@@ -1,23 +1,23 @@
 # Get started with mynextjob
 
-mynextjob is an open-source job search toolkit built by 1597. For v0.4.0, install Node.js 22 or later with npm and run mynextjob from any directory with `npx` and the pinned GitHub archive. The local toolkit is free to run. Your AI client, model provider or cloud host may charge separately. [Hosted version at mynextjob.work](https://mynextjob.work)
+mynextjob is an open-source job search toolkit built by 1597. For v0.4.1, install Node.js 22 or later with npm and run mynextjob with `npx` from any directory. The local toolkit is free to run. Your AI client, model provider or cloud host may charge separately. [Hosted version at mynextjob.work](https://mynextjob.work)
 
 [GitHub repository](https://github.com/1597-os/mynextjob) · [Tool reference](tools.md) · [Local tracker](pipeline.md)
 
 ## Terminal
 
 ```sh
-npx -y https://github.com/1597-os/mynextjob/archive/refs/tags/v0.4.0.tar.gz --version
-npx -y https://github.com/1597-os/mynextjob/archive/refs/tags/v0.4.0.tar.gz demo
-npx -y https://github.com/1597-os/mynextjob/archive/refs/tags/v0.4.0.tar.gz shortlist
+npx -y mynextjob --version
+npx -y mynextjob demo
+npx -y mynextjob shortlist
 ```
 
-The first run downloads the v0.4.0 archive from GitHub. The demo compares fictional roles without contacting job boards. The shortlist searches public Stripe and Zoox boards and reports any partial or unavailable sources.
+The first run can fetch the package from npm. The demo compares fictional roles without contacting job boards. The shortlist searches public Stripe and Zoox boards and reports any partial or unavailable sources.
 
 Try a resume review with the fictional JSON below. This example uses a POSIX shell and requires no checkout or input file.
 
 ```sh
-npx -y https://github.com/1597-os/mynextjob/archive/refs/tags/v0.4.0.tar.gz review_resume <<'JSON'
+npx -y mynextjob review_resume <<'JSON'
 {
   "resume": "I built checkout APIs in Go and investigated duplicate payments.",
   "listing": {
@@ -36,12 +36,12 @@ For custom board searches, choose one to five Greenhouse or Lever board slugs an
 
 ## MCP clients
 
-The stdio launch command is `npx -y https://github.com/1597-os/mynextjob/archive/refs/tags/v0.4.0.tar.gz mcp`. The client starts the process and communicates over stdin and stdout. Keep the server configuration and tracker data private. mynextjob needs no API key. Your client or its model provider can receive inputs and tool results you share.
+The stdio launch command is `npx -y mynextjob mcp`. The client starts the process and communicates over stdin and stdout. For a predictable version, replace `mynextjob` with `mynextjob@0.4.1` in the launch arguments. Use the official npm package and keep the server configuration and tracker data private. mynextjob needs no API key. Your client or its model provider can receive inputs and tool results you share.
 
 ### Claude Code
 
 ```sh
-claude mcp add --transport stdio mynextjob -- npx -y https://github.com/1597-os/mynextjob/archive/refs/tags/v0.4.0.tar.gz mcp
+claude mcp add --transport stdio mynextjob -- npx -y mynextjob mcp
 ```
 
 Open a Claude Code session and run `/mcp` to check the connection. [Claude Code MCP documentation](https://code.claude.com/docs/en/mcp)
@@ -55,18 +55,18 @@ Open **Settings** → **Developer** → **Edit Config**. Add the `mynextjob` ent
   "mcpServers": {
     "mynextjob": {
       "command": "npx",
-      "args": ["-y", "https://github.com/1597-os/mynextjob/archive/refs/tags/v0.4.0.tar.gz", "mcp"]
+      "args": ["-y", "mynextjob", "mcp"]
     }
   }
 }
 ```
 
-If the app cannot find `npx`, give it the absolute launcher path or ensure Node.js and npm are on the app's PATH. On native Windows, if launching `npx` directly fails, use `"command": "cmd"` with `"args": ["/c", "npx", "-y", "https://github.com/1597-os/mynextjob/archive/refs/tags/v0.4.0.tar.gz", "mcp"]`. [MCP launcher troubleshooting](https://code.claude.com/docs/en/mcp)
+If the app cannot find `npx`, give it the absolute launcher path or ensure Node.js and npm are on the app's PATH. On native Windows, if launching `npx` directly fails, use `"command": "cmd"` with `"args": ["/c", "npx", "-y", "mynextjob", "mcp"]`. [MCP launcher troubleshooting](https://code.claude.com/docs/en/mcp)
 
 ### Codex
 
 ```sh
-codex mcp add mynextjob -- npx -y https://github.com/1597-os/mynextjob/archive/refs/tags/v0.4.0.tar.gz mcp
+codex mcp add mynextjob -- npx -y mynextjob mcp
 codex mcp list
 ```
 
@@ -75,7 +75,7 @@ Or add this section to your local Codex configuration. Edit an existing `mcp_ser
 ```toml
 [mcp_servers.mynextjob]
 command = "npx"
-args = ["-y", "https://github.com/1597-os/mynextjob/archive/refs/tags/v0.4.0.tar.gz", "mcp"]
+args = ["-y", "mynextjob", "mcp"]
 ```
 
 Open a new Codex session and run `/mcp` to see the server. [Codex MCP documentation](https://developers.openai.com/codex/mcp)
@@ -130,7 +130,7 @@ cp -i skills/opportunity-review/SKILL.md "$HOME/.claude/skills/opportunity-revie
 Install Node.js 22 or later and npm on the remote machine. Use your own SSH host alias and configure SSH host verification first. Replace the example alias and the path to `npx` with values from the remote machine.
 
 ```sh
-claude mcp add --transport stdio mynextjob -- ssh -T YOUR_HOST /absolute/path/to/npx -y https://github.com/1597-os/mynextjob/archive/refs/tags/v0.4.0.tar.gz mcp
+claude mcp add --transport stdio mynextjob -- ssh -T YOUR_HOST /absolute/path/to/npx -y mynextjob mcp
 ```
 
 Tool inputs and results travel over SSH. The two board tools send public board and job identifiers to the board providers. Resume matching and keyword filtering run where the server runs. If you enable tracking, set `MYNEXTJOB_DATA_DIR` on that machine. The remote host may charge for usage.
@@ -138,5 +138,4 @@ Tool inputs and results travel over SSH. The two board tools send public board a
 ## Troubleshooting
 
 - For empty searches, check the board identifier and diagnostic status. Try a short title phrase and review the location yourself.
-- If GitHub returns a 404 for the archive, check that the `v0.4.0` tag is available in the repository.
-- For MCP connection issues, check `node --version` and `npx -y https://github.com/1597-os/mynextjob/archive/refs/tags/v0.4.0.tar.gz --version` on the machine launching the server. Restart the client after changing its configuration. A silent server waiting on stdin is normal.
+- For MCP connection issues, check `node --version` and `npx -y mynextjob --version` on the machine launching the server. Restart the client after changing its configuration. A silent server waiting on stdin is normal.

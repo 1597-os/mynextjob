@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 328" width="1200" height="328" role="img" aria-labelledby="title desc">
-  <title id="title">mynextjob 0.4.0, built by 1597</title>
+  <title id="title">mynextjob 0.4.1, built by 1597</title>
   <desc id="desc">The example platform engineer listing says remote worldwide, then specifies that hiring is limited to France.</desc>
   <rect width="1200" height="328" rx="22" fill="#122d29"/>
   <g font-family="Arial, sans-serif">
     <path d="M65 65h45v45M110 65l-45 45" stroke="#d0f673" stroke-width="6" fill="none"/>
     <text x="61" y="196" fill="#fffcf2" font-size="80" font-weight="bold" letter-spacing="-4">mynextjob</text>
-    <text x="67" y="248" fill="#dce9df" font-size="26">Built by 1597 · v0.4.0</text>
+    <text x="67" y="248" fill="#dce9df" font-size="26">Built by 1597 · v0.4.1</text>
     <g transform="translate(600 36)">
       <rect width="564" height="256" rx="16" fill="#fbf9ee"/>
       <text x="32" y="47" font-family="monospace" font-size="19" letter-spacing="1.3" fill="#53665b">EXAMPLE LISTING</text>

@@ -8,10 +8,10 @@ Free, open-source toolkit by 1597. Requires Node.js 22 or later.
 
 ## Quickstart
 
-Connect Claude Code using the pinned v0.4.0 GitHub archive.
+Install in Claude Code.
 
 ```sh
-claude mcp add --transport stdio mynextjob -- npx -y https://github.com/1597-os/mynextjob/archive/refs/tags/v0.4.0.tar.gz mcp
+claude mcp add --transport stdio mynextjob -- npx -y mynextjob mcp
 ```
 
 Try this in Claude Code.
@@ -29,13 +29,13 @@ Two fictional roles from the demo.
 | Platform engineer | “Remote worldwide. We hire only in France.” | Ask the recruiter to confirm where they can hire before applying. |
 | Payments engineer | “You can work from anywhere in the world.” “Build payment APIs in Go.” “Reduce tail latency for checkout.” | Practice explaining your work on Go checkout APIs and how you’d investigate slow requests. |
 
-![mynextjob v0.4.0 by 1597 and an example listing with a France-only hiring restriction](https://raw.githubusercontent.com/1597-os/mynextjob/main/docs/cover.svg)
+![mynextjob v0.4.1 by 1597 and an example listing with a France-only hiring restriction](https://raw.githubusercontent.com/1597-os/mynextjob/main/docs/cover.svg)
 
 ## Run in your terminal
 
 ```sh
-npx -y https://github.com/1597-os/mynextjob/archive/refs/tags/v0.4.0.tar.gz demo
-npx -y https://github.com/1597-os/mynextjob/archive/refs/tags/v0.4.0.tar.gz shortlist
+npx -y mynextjob demo
+npx -y mynextjob shortlist
 ```
 
 `demo` runs the fictional comparison locally. `shortlist` searches public Stripe and Zoox postings. [Choose your own boards](https://github.com/1597-os/mynextjob/blob/main/docs/boards.md).
@@ -52,7 +52,7 @@ In Claude Desktop, open **Settings → Developer → Edit Config**, add the entr
   "mcpServers": {
     "mynextjob": {
       "command": "npx",
-      "args": ["-y", "https://github.com/1597-os/mynextjob/archive/refs/tags/v0.4.0.tar.gz", "mcp"]
+      "args": ["-y", "mynextjob", "mcp"]
     }
   }
 }
@@ -64,7 +64,7 @@ In Claude Desktop, open **Settings → Developer → Edit Config**, add the entr
 <summary>Codex</summary>
 
 ```sh
-codex mcp add mynextjob -- npx -y https://github.com/1597-os/mynextjob/archive/refs/tags/v0.4.0.tar.gz mcp
+codex mcp add mynextjob -- npx -y mynextjob mcp
 ```
 
 </details>

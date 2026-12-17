@@ -1,6 +1,11 @@
 # mynextjob release notes
 
-## 0.4.0
+## 0.4.1 · npm
+
+- Run the npm package with Node.js 22 or later. Use `npx -y mynextjob mcp` for the local stdio server, `npx -y mynextjob demo` for the offline demo, or `npx -y mynextjob shortlist` to search public employer boards.
+- Pin `mynextjob@0.4.1` in the launch arguments to use this exact npm version.
+
+## 0.4.0 · Pinned GitHub archive
 
 - Run the toolkit from the pinned v0.4.0 GitHub archive with Node.js 22 or later. `npx -y https://github.com/1597-os/mynextjob/archive/refs/tags/v0.4.0.tar.gz demo` compares fictional roles locally, and `npx -y https://github.com/1597-os/mynextjob/archive/refs/tags/v0.4.0.tar.gz shortlist` searches public employer boards.
 - Use `npx -y https://github.com/1597-os/mynextjob/archive/refs/tags/v0.4.0.tar.gz mcp` to start the local stdio server for Claude Code, Claude Desktop or Codex under the `mynextjob` alias.

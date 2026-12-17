@@ -13,7 +13,7 @@ The temporary directory keeps the fictional record separate from your own data.
 
 ```sh
 export MYNEXTJOB_DATA_DIR="$(mktemp -d)"
-npx -y https://github.com/1597-os/mynextjob/archive/refs/tags/v0.4.0.tar.gz track_application <<'JSON'
+npx -y mynextjob track_application <<'JSON'
 {
   "company": "Example Workshop",
   "role": "Sample Analyst",
@@ -22,7 +22,7 @@ npx -y https://github.com/1597-os/mynextjob/archive/refs/tags/v0.4.0.tar.gz trac
   "followUp": "2028-02-29"
 }
 JSON
-npx -y https://github.com/1597-os/mynextjob/archive/refs/tags/v0.4.0.tar.gz list_applications
+npx -y mynextjob list_applications
 ```
 
 For real records, set `MYNEXTJOB_DATA_DIR` to the same private location each
@@ -43,7 +43,7 @@ In the existing `mynextjob` entry, add the `env` field beside `command` and `arg
   "mcpServers": {
     "mynextjob": {
       "command": "npx",
-      "args": ["-y", "https://github.com/1597-os/mynextjob/archive/refs/tags/v0.4.0.tar.gz", "mcp"],
+      "args": ["-y", "mynextjob", "mcp"],
       "env": {
         "MYNEXTJOB_DATA_DIR": "/absolute/private/path/mynextjob-pipeline"
       }
@@ -57,7 +57,7 @@ In the existing `mynextjob` entry, add the `env` field beside `command` and `arg
 When registering the server, pass the tracker directory with `--env`. If the server already exists, update that registration in its current scope so there is one `mynextjob` entry.
 
 ```sh
-claude mcp add --env "MYNEXTJOB_DATA_DIR=$HOME/.local/share/mynextjob-pipeline" --transport stdio mynextjob -- npx -y https://github.com/1597-os/mynextjob/archive/refs/tags/v0.4.0.tar.gz mcp
+claude mcp add --env "MYNEXTJOB_DATA_DIR=$HOME/.local/share/mynextjob-pipeline" --transport stdio mynextjob -- npx -y mynextjob mcp
 ```
 
 ### Codex
