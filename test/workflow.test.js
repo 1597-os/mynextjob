@@ -26,10 +26,11 @@ function stdio(calls, directory) {
 const read = response => JSON.parse(response.result.content[0].text);
 test('a clean MCP connection can review work, practice and explore a team without tracking', () => {
   const args = JSON.parse(sample('resume'));
-  const [, list, review, practice, teams, rejected] = stdio([
+  const [initialize, list, review, practice, teams, rejected] = stdio([
     ['review_resume', args], ['prepare_interview', args], ['explore_companies', JSON.parse(sample('companies'))],
     ['track_application', {}],
   ]);
+  assert.deepEqual(initialize.result.serverInfo, { name: 'mynextjob', version: '0.3.0' });
   assert.equal(list.result.tools.length, 8);
   assert.equal(read(review).evidence[1].resumeQuote, null);
   assert.equal(read(practice).drills[1].type, 'scenario');
@@ -37,7 +38,7 @@ test('a clean MCP connection can review work, practice and explore a team withou
   assert.equal(rejected.error.code, -32602);
 });
 test('a tracker record survives a new client session, an invalid stage cannot replace it', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'job-kit-'));
+  const dir = mkdtempSync(join(tmpdir(), 'mynextjob-'));
   try {
     const saved = { company:'Example', role:'Engineer', stage:'saved' };
     const [, list, ok, bad] = stdio([['track_application', saved], ['track_application', {...saved, stage:'spam'}]], dir);
@@ -48,7 +49,7 @@ test('a tracker record survives a new client session, an invalid stage cannot re
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 test('CLI runs a resume review and rejects a malformed input without echoing it', () => {
-  const run = input => spawnSync(process.execPath, ['bin/jobs.js', 'review_resume'], { input, encoding:'utf8', env });
+  const run = input => spawnSync(process.execPath, ['bin/mynextjob.js', 'review_resume'], { input, encoding:'utf8', env });
   assert.equal(JSON.parse(run(sample('resume')).stdout).evidence.length, 2);
   const bad = run('invalid-secret-input');
   assert.equal(bad.status, 1);
