@@ -1,97 +1,75 @@
+![mynextjob Community. Which job is worth your weekend? The example listing says remote worldwide, then limits hiring to France.](docs/cover.svg)
+
+<p align="center">
+  <a href="#try-it-in-your-terminal"><b>Run the demo</b></a> ·
+  <a href="#connect-your-assistant">Connect Claude</a> ·
+  <a href="docs/tools.md">Tool reference</a> ·
+  <a href="https://mynextjob.work">Find live jobs</a>
+</p>
+
 # mynextjob Community
 
-Bring job descriptions to your AI assistant. Compare the work, check what employers actually say about sponsorship, and turn a missing skill into a small project you can demonstrate.
+**Paste two job listings. Find the catch. Pick one thing worth building.**
 
-This is the open-source, local toolkit from [mynextjob](https://mynextjob.work). The hosted service handles live discovery and contacts separately. The three local tools run with Node.js 22 or later, with no dependencies, API keys or build step.
+Give your AI assistant the work you want to do and the places you can work from. These three local MCP tools pull out the employer’s exact words, flag restrictions and suggest a work sample you can show in an interview.
 
-> Try asking your assistant “Compare these two jobs for a backend engineer living in India. Quote any restrictions on where I can work. If I already have the right experience, help me describe it. Otherwise suggest a weekend project.” Paste both listings after the question.
+## Try it in your terminal
 
-The server reads tool arguments from stdin and writes MCP responses to stdout. It does not fetch URLs, scan files, store inputs, call a model, or contact anyone. The MCP client receives the input and the returned quotes. Its data handling depends on the client you use.
-
-## Run
+With **Node.js 22+** and Git, run the example offline after cloning. No install, account, API key or AI subscription required.
 
 ```sh
 git clone https://github.com/1597-os/mynextjob-community.git
 cd mynextjob-community
-npm test
+npm run demo
 ```
 
-Run `node src/server.js` to start the server. It waits for MCP messages on stdin.
+### One search, two very different roles
 
-For Claude Code, run this from the cloned directory.
+Imagine you work in Go, live in India and want to improve checkout performance. Both fictional jobs say remote. Here’s what the [runnable example](examples/demo.js) finds.
+
+| | Payments engineer | Platform engineer |
+|---|---|---|
+| What matches? | Go and tail latency | Go only |
+| Where can I work? | “You can work from anywhere in the world.” | “We hire only in France.” |
+| Visa sponsorship | Unstated | Explicitly unavailable |
+| Where to spend time | Look at the checkout problem | Check the location limit before applying |
+
+**Already worked on slow checkouts?** Bring a concrete example of what you changed and how you measured it. If you need a work sample, the demo proposes a latency benchmark. Add 50 ms to processing time and show whether your trace identifies the right bottleneck.
+
+## Connect your assistant
+
+From the cloned folder, add the server to Claude Code.
 
 ```sh
 claude mcp add --transport stdio opportunity-workbench -- node "$PWD/src/server.js"
 ```
 
-Optionally copy the [Claude skill](skills/opportunity-review/SKILL.md) to `~/.claude/skills/opportunity-review/SKILL.md` and invoke `/opportunity-review`. In your prompt, paste the listings and say what you want to compare or demonstrate. See the [MCP setup guide](https://code.claude.com/docs/en/mcp) and [skill setup guide](https://code.claude.com/docs/en/skills).
+For other MCP clients, use `node` as the command and the absolute path to `src/server.js` as its argument. The server waits for messages on stdin. You can also install the [optional Claude skill](skills/opportunity-review/SKILL.md) using the [skill setup guide](https://code.claude.com/docs/en/skills).
 
-The server implements the MCP [stdio transport](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports) with initialization, ping, tool discovery and tool calls. It returns results as JSON in an MCP text content block.
+Paste the listings with a request like this.
 
-## Compare opportunities
+> I’m based in India and work on payments. Which roles mention Go and latency? Quote any restrictions on where I can work. Ask what I’ve already shipped before suggesting a weekend project.
 
-Call `compare_opportunities` with one to twelve listings. Provide up to twelve desired phrases in `criteria` and optionally up to twelve phrases to flag in `exclusions`. Use `|` within a phrase to give alternatives. Both fields work best with short, concrete English phrases.
+## What’s in the box
 
-```json
-{
-  "listings": [
-    {
-      "title": "Workshop data assistant",
-      "text": "Build SQL dashboards for workshop attendance. Weekend shifts are required."
-    },
-    {
-      "title": "Museum data assistant",
-      "text": "Build reporting dashboards. Weekend shifts are not required."
-    }
-  ],
-  "criteria": ["SQL dashboards | reporting dashboards"],
-  "exclusions": ["weekend shifts"]
-}
-```
+| Tool | What you get |
+|---|---|
+| [compare_opportunities](docs/tools.md#compare-opportunities) | Compare up to 12 listings against your criteria, with supporting quotes and gaps. |
+| [check_work_location](docs/tools.md#check-sponsorship-and-remote-restrictions) | Surface sponsorship offers, conditions, refusals and conflicting remote terms. |
+| [plan_project](docs/tools.md#plan-a-project) | Turn one requirement into a project with sample data, a validation check and a demo plan. |
 
-Each listing gets the fraction of desired criteria that matched, a quote for each match, quotes for exclusions that matched, and a list of criteria with no match. Here both listings score `1`, and the first receives a caution for weekend shifts. Results sort by descending coverage and preserve input order for ties. Cautions carry no score penalty. The `listingNumber` refers to the original one-based position.
+These tools use English phrase matching. A score measures phrase coverage. It cannot predict an interview or determine visa eligibility. Check conflicting terms with the employer.
 
-Matching uses words near each other, simple English word normalization, and common negation patterns. Quotes are excerpts from the pasted text. Check them in context, especially for conditions, synonyms, ambiguous wording, or contradictory statements. A missing criterion means the matcher found no supporting phrase. Use the score to compare phrase coverage. Hiring and eligibility require separate judgment.
+### What stays local?
 
-## Plan a project
+The [MCP server](src/server.js) processes supplied text in memory. It makes no network requests, saves no inputs and sends no messages. Your AI client still receives the text you share. Check its data settings before pasting personal information.
 
-Call `plan_project` with a `listing` and optionally a `goal`, your own work `evidence`, and a list of `skills`.
+The [hosted product](https://mynextjob.work) handles live job discovery, company research and hiring contacts separately. This repository contains the complete local toolkit. The hosted backend is private.
 
-```json
-{
-  "listing": {
-    "title": "Workshop data assistant",
-    "text": "Build SQL dashboards for workshop attendance."
-  },
-  "goal": "Show how I would validate a dashboard metric",
-  "evidence": "I wrote SQL queries for a fictional workshop dataset.",
-  "skills": ["SQL"]
-}
-```
+## Help catch the next misleading listing
 
-The tool proposes one work sample. It picks a listing excerpt by word overlap with the goal and then the supplied work evidence, with input order breaking ties. It includes any related evidence excerpts, a synthetic starting case, build steps, a validation check, and a demo outline. If no template matches the selected excerpt, it suggests a worked decision memo. Word overlap gives clues to review. Verify the chosen excerpt represents the work you want to demonstrate. Every generated plan carries the status `proposal_only`.
+Found a phrase that fools the checker? [Open an issue](https://github.com/1597-os/mynextjob-community/issues/new) with a fictional sentence, what you expected and what you got. Leave out names, resumes and contact details.
 
-## Check sponsorship and remote restrictions
+Run `npm test` to exercise the [offline tests](test/checks.js), including calls through the MCP server. See the [tool reference](docs/tools.md) for input formats and limits.
 
-Call `check_work_location` with the original English listing text and its location label.
-
-```json
-{
-  "text": "Visa sponsorship may be available for qualified candidates.",
-  "location": "London"
-}
-```
-
-This English-language heuristic surfaces evidence for review. It distinguishes an offer, a conditional statement, a refusal and missing evidence. Here it returns `conditional`. It also quotes worldwide remote wording and flags restrictions. A remote label alone does not establish worldwide eligibility. Confirm terms with the employer.
-
-## Input limits
-
-Listing text and work evidence each accept up to 12,000 characters. Titles and criterion phrases accept up to 160 characters. The goal accepts up to 240 characters. Supply up to 20 skills of up to 80 characters each. Use tool discovery for the input schemas.
-
-## Tests
-
-The [synthetic test suite](test/checks.js) exercises quoted coverage, exclusions and negation, ties, project selection, input validation, and all three tools through a subprocess over stdio. It runs offline.
-
-## License
-
-[MIT](LICENSE). Please use fictional examples in issues and contributions.
+[MIT license](LICENSE) · [Model Context Protocol](https://modelcontextprotocol.io/)

@@ -10,6 +10,7 @@
   },
   "scripts": {
     "start": "node src/server.js",
-    "test": "node --test test/checks.js"
+    "test": "node --test test/checks.js",
+    "demo": "node examples/demo.js"
   }
 }

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 408" width="1200" height="408" role="img" aria-labelledby="title desc">
+<title id="title">mynextjob Community</title>
+<desc id="desc">Which job is worth your weekend? A sample posting says remote worldwide but limits hiring to France.</desc>
+<rect width="1200" height="408" fill="#122d29" rx="22"/>
+<g font-family="Arial, sans-serif">
+<path d="M54 40h30V70M84 40 54 70" stroke="#d0f673" stroke-width="6" fill="none"/>
+<text x="102" y="65" fill="#fffcf2" font-weight="bold" font-size="28">mynextjob<tspan fill="#bdd0c7" font-weight="normal"> / Community</tspan></text>
+<g fill="#fffcf2" font-family="Georgia, serif" font-size="68" letter-spacing="-2">
+<text x="52" y="183">Which job is worth</text>
+<text x="52" y="258" fill="#d0f673">your weekend?</text></g>
+<text x="55" y="348" font-size="23" fill="#e2ebe2">Three local MCP tools  ·  No API keys  ·  MIT</text>
+<g transform="translate(692 48)">
+<rect width="450" height="312" rx="16" fill="#fbf9ee"/>
+<circle cx="36" cy="37" r="6" fill="#ed9863"/>
+<text x="54" y="44" font-family="monospace" font-size="16" letter-spacing="1.4" fill="#53665b">EXAMPLE LISTING</text>
+<text x="30" y="100" font-size="31" font-weight="bold" fill="#122d29">Platform engineer</text>
+<text x="30" y="151" font-size="24" fill="#52645e">“Remote worldwide.</text>
+<rect x="27" y="166" width="270" height="32" fill="#fbd3ad"/>
+<text x="30" y="190" font-size="24" fill="#122d29">We hire only in France.”</text>
+<path d="M30 227H420" stroke="#ccd3ca"/>
+<text x="30" y="273" font-weight="bold" font-size="21" fill="#93420d">Check the location restriction</text>
+</g></g></svg>
