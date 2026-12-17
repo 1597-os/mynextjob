@@ -49,6 +49,8 @@ codex mcp add mynextjob -- node "$PWD/src/server.js"
 Restart the client and try this example prompt.
 
 > I build payment APIs in Go and live in India. Search Stripe’s Greenhouse board for backend roles. Quote the location rules for any promising role and flag anything unclear. Compare one role with my resume excerpt below. Ask about work I’ve already done before suggesting a project.
+>
+> I built checkout APIs in Go and investigated duplicate payments.
 
 For other MCP clients, use `node` as the command, pass the absolute path to `src/server.js` as its argument, and set the alias to `mynextjob`. [Claude advisor skill](skills/opportunity-review/SKILL.md) · [Local tracker setup](docs/quickstart.md#mcp-clients)
 

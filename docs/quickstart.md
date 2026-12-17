@@ -36,7 +36,9 @@ The shortlist example combines these steps. Make a private copy of the fictional
 
 ```sh
 mkdir -m 700 -p .private
-cp examples/shortlist.json .private/me.json
+if [ ! -e .private/me.json ] && [ ! -L .private/me.json ]; then
+  cp examples/shortlist.json .private/me.json
+fi
 npm run shortlist -- .private/me.json
 ```
 
@@ -83,7 +85,7 @@ For Claude Code, copy the mynextjob advisor skill from the checkout and invoke `
 
 ```sh
 mkdir -p "$HOME/.claude/skills/opportunity-review"
-cp skills/opportunity-review/SKILL.md "$HOME/.claude/skills/opportunity-review/SKILL.md"
+cp -i skills/opportunity-review/SKILL.md "$HOME/.claude/skills/opportunity-review/SKILL.md"
 ```
 
 ## Run MCP over SSH
