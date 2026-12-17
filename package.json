@@ -1,0 +1,15 @@
+{
+  "name": "opportunity-workbench",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Local MCP tools for comparing pasted opportunity listings and planning work samples",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/checks.js"
+  }
+}
