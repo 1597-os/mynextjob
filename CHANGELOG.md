@@ -1,12 +1,17 @@
-# Release notes
+# mynextjob release notes
 
-## 0.2.0 · Find Your Next Job
+## 0.3.0 · mynextjob
 
-- Search selected Greenhouse and Lever boards from MCP or a terminal. Inspect a single posting and see which sources returned partial results.
+- The open-source toolkit is now **mynextjob**, built by 1597. Find the toolkit at [1597-os/mynextjob](https://github.com/1597-os/mynextjob) and the hosted app at [mynextjob.work](https://mynextjob.work).
+- Run `npm link` from the checkout to install the `mynextjob` CLI locally. Run `mynextjob --help` to list the tools. Existing scripts can still use the `jobs` alias.
+- Register `mynextjob` as the MCP alias and launch the server with Node at `src/server.js`. If you moved your checkout, update the server path in your client and restart it.
+
+## 0.2.0
+
+- Search selected Greenhouse and Lever boards from MCP or a terminal. Inspect a posting and see which sources returned partial results.
 - Compare a resume with a role, practice interview questions and investigate adjacent teams through dated public excerpts.
 - Save applications and follow-up dates in a private directory on Linux or macOS when explicitly enabled.
 - Run `npm run shortlist` for live results or `npm run demo` offline.
-- Existing MCP configurations that point to `src/server.js` still work. The reported server name is now `find-your-next-job`. Restart your client to refresh the tool list.
 
 ## 0.1.0
 
