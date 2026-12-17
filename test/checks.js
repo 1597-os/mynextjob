@@ -126,7 +126,7 @@ const init = {
 };
 const initialized = { method: 'notifications/initialized' };
 
-test('serves both tools over stdio and exits when stdin closes', () => {
+test('serves comparison and planning over stdio and exits when stdin closes', () => {
   const responses = exchange([
     init,
     initialized,
