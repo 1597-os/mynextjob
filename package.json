@@ -1,7 +1,6 @@
 {
   "name": "mynextjob",
-  "version": "0.3.0",
-  "private": true,
+  "version": "0.4.0",
   "license": "MIT",
   "author": "1597",
   "homepage": "https://mynextjob.work",
@@ -20,7 +19,14 @@
     "mynextjob": "./bin/mynextjob.js",
     "jobs": "./bin/jobs.js"
   },
-  "repository": "github:1597-os/mynextjob",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/1597-os/mynextjob.git"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "keywords": [
     "mcp",
     "job-search",
@@ -32,15 +38,11 @@
     "bin/mynextjob.js",
     "bin/jobs.js",
     "src/*.js",
-    "skills/opportunity-review/SKILL.md",
-    "docs/*.md",
-    "docs/cover.svg",
-    "examples/*.js",
+    "examples/demo.js",
+    "examples/shortlist.js",
     "examples/companies.json",
     "examples/resume.json",
     "examples/search.json",
-    "examples/shortlist.json",
-    "test/*.js",
-    "CONTRIBUTING.md"
+    "examples/shortlist.json"
   ]
 }

@@ -4,9 +4,12 @@ import { mkdtempSync, rmSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import pkg from '../package.json' with { type: 'json' };
 
 const env = { ...process.env };
 delete env.MYNEXTJOB_DATA_DIR;
+const cli = fileURLToPath(new URL('../bin/mynextjob.js', import.meta.url));
 const sample = name => readFileSync(new URL('../examples/' + name + '.json', import.meta.url), 'utf8');
 function stdio(calls, directory) {
   const frames = [
@@ -16,11 +19,14 @@ function stdio(calls, directory) {
     ...calls.map(([name, args], i) => ({ id: i+2, method: 'tools/call', params: { name, arguments: args } })),
   ];
   const input = frames.map(f => JSON.stringify({ jsonrpc: '2.0', ...f })).join('\n') + '\n';
-  const result = spawnSync(process.execPath, ['src/server.js'], {
+  const result = spawnSync(process.execPath, [cli, 'mcp'], {
+    cwd: tmpdir(),
     env: directory ? { ...env, MYNEXTJOB_DATA_DIR: directory } : env,
     input, encoding: 'utf8', timeout: 20000,
   });
+  assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stderr, '');
   return result.stdout.trim().split('\n').map(x => JSON.parse(x));
 }
 const read = response => JSON.parse(response.result.content[0].text);
@@ -30,7 +36,7 @@ test('a clean MCP connection can review work, practice and explore a team withou
     ['review_resume', args], ['prepare_interview', args], ['explore_companies', JSON.parse(sample('companies'))],
     ['track_application', {}],
   ]);
-  assert.deepEqual(initialize.result.serverInfo, { name: 'mynextjob', version: '0.3.0' });
+  assert.deepEqual(initialize.result.serverInfo, { name: pkg.name, version: pkg.version });
   assert.equal(list.result.tools.length, 8);
   assert.equal(read(review).evidence[1].resumeQuote, null);
   assert.equal(read(practice).drills[1].type, 'scenario');
@@ -49,7 +55,7 @@ test('a tracker record survives a new client session, an invalid stage cannot re
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 test('CLI runs a resume review and rejects a malformed input without echoing it', () => {
-  const run = input => spawnSync(process.execPath, ['bin/mynextjob.js', 'review_resume'], { input, encoding:'utf8', env });
+  const run = input => spawnSync(process.execPath, [cli, 'review_resume'], { input, encoding:'utf8', env });
   assert.equal(JSON.parse(run(sample('resume')).stdout).evidence.length, 2);
   const bad = run('invalid-secret-input');
   assert.equal(bad.status, 1);

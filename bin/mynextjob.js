@@ -7,16 +7,32 @@ const tool = tools.find(t => t.name === name);
 if (!name || name === '--help') {
   console.log(`${pkg.name} by ${pkg.author} | ${pkg.homepage}
 
+Connect Claude Code (Node.js 22+):
+  claude mcp add --transport stdio mynextjob -- npx -y mynextjob mcp
+
+Try the examples:
+  npx mynextjob demo         Compare fictional roles offline
+  npx mynextjob shortlist    Search public job boards with a sample profile
+
+  mynextjob shortlist [profile.json] [posting-url]
   mynextjob TOOL < input.json
   mynextjob TOOL --schema
-  mynextjob --help
-  mynextjob --version
-
-Available tools:
-`);
-  for (const t of tools) console.log(t.name.padEnd(24), t.description);
+  mynextjob --help           List tools
+  mynextjob --version`);
+  if (name === '--help') {
+    console.log('\nAvailable tools:\n');
+    for (const t of tools) console.log(t.name.padEnd(24), t.description);
+  }
 } else if (name === '--version') {
   console.log(pkg.version);
+} else if (name === 'mcp') {
+  await import('../src/server.js');
+} else if (name === 'demo') {
+  await import('../examples/demo.js');
+} else if (name === 'shortlist') {
+  // The standalone example reads the optional profile and posting URL from argv.
+  process.argv.splice(2, 1);
+  await import('../examples/shortlist.js');
 } else if (!tool) {
   console.error('Unknown or disabled tool. Use --help to list available tools.');
   process.exitCode = 1;
