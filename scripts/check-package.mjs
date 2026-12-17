@@ -170,7 +170,7 @@ try {
   assert.deepEqual(packageFiles.filter(file => !included.has(file)), [], 'Tarball is missing release files');
   console.log(`Package file list verified (${included.size} files).`);
 
-  const args = ['-y', `--package=${join(directory, filename)}`, 'mynextjob'];
+  const args = ['-y', `file:${join(directory, filename)}`];
   assert.equal(run('npx', [...args, '--version'], options).trim(), version);
   assert.match(run('npx', [...args, 'demo'], options), /Compare two fictional roles/);
   await checkMcp(args, options, version);

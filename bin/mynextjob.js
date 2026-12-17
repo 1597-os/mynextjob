@@ -5,20 +5,21 @@ import { tools, callTool } from '../src/tools.js';
 const [name, flag] = process.argv.slice(2);
 const tool = tools.find(t => t.name === name);
 if (!name || name === '--help') {
+  const launch = 'npx -y https://github.com/1597-os/mynextjob/archive/refs/tags/v0.4.0.tar.gz';
   console.log(`${pkg.name} by ${pkg.author} | ${pkg.homepage}
 
 Connect Claude Code (Node.js 22+):
-  claude mcp add --transport stdio mynextjob -- npx -y mynextjob mcp
+  claude mcp add --transport stdio mynextjob -- ${launch} mcp
 
-Try the examples:
-  npx mynextjob demo         Compare fictional roles offline
-  npx mynextjob shortlist    Search public job boards with a sample profile
+Compare fictional roles offline or search public job boards:
+  ${launch} demo
+  ${launch} shortlist
 
-  mynextjob shortlist [profile.json] [posting-url]
-  mynextjob TOOL < input.json
-  mynextjob TOOL --schema
-  mynextjob --help           List tools
-  mynextjob --version`);
+  ${launch} shortlist [profile.json] [posting-url]
+  ${launch} TOOL < input.json
+  ${launch} TOOL --schema
+  ${launch} --help
+  ${launch} --version`);
   if (name === '--help') {
     console.log('\nAvailable tools:\n');
     for (const t of tools) console.log(t.name.padEnd(24), t.description);

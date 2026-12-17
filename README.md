@@ -8,10 +8,10 @@ Free, open-source toolkit by 1597. Requires Node.js 22 or later.
 
 ## Quickstart
 
-Install in Claude Code.
+Connect Claude Code using the pinned v0.4.0 GitHub archive.
 
 ```sh
-claude mcp add --transport stdio mynextjob -- npx -y mynextjob mcp
+claude mcp add --transport stdio mynextjob -- npx -y https://github.com/1597-os/mynextjob/archive/refs/tags/v0.4.0.tar.gz mcp
 ```
 
 Try this in Claude Code.
@@ -34,8 +34,8 @@ Two fictional roles from the demo.
 ## Run in your terminal
 
 ```sh
-npx -y mynextjob demo
-npx -y mynextjob shortlist
+npx -y https://github.com/1597-os/mynextjob/archive/refs/tags/v0.4.0.tar.gz demo
+npx -y https://github.com/1597-os/mynextjob/archive/refs/tags/v0.4.0.tar.gz shortlist
 ```
 
 `demo` runs the fictional comparison locally. `shortlist` searches public Stripe and Zoox postings. [Choose your own boards](https://github.com/1597-os/mynextjob/blob/main/docs/boards.md).
@@ -52,7 +52,7 @@ In Claude Desktop, open **Settings → Developer → Edit Config**, add the entr
   "mcpServers": {
     "mynextjob": {
       "command": "npx",
-      "args": ["-y", "mynextjob", "mcp"]
+      "args": ["-y", "https://github.com/1597-os/mynextjob/archive/refs/tags/v0.4.0.tar.gz", "mcp"]
     }
   }
 }
@@ -64,7 +64,7 @@ In Claude Desktop, open **Settings → Developer → Edit Config**, add the entr
 <summary>Codex</summary>
 
 ```sh
-codex mcp add mynextjob -- npx -y mynextjob mcp
+codex mcp add mynextjob -- npx -y https://github.com/1597-os/mynextjob/archive/refs/tags/v0.4.0.tar.gz mcp
 ```
 
 </details>

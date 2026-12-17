@@ -16,7 +16,7 @@ flowchart TB
   G --> R
 ```
 
-[server.js](../src/server.js) handles MCP initialization, tool discovery and calls. [tools.js](../src/tools.js) validates arguments and routes requests. Run `npx -y mynextjob --help` to inspect the registered tools, or `npx -y mynextjob review_resume --schema` for a JSON contract. [MCP setup](quickstart.md#mcp-clients)
+[server.js](../src/server.js) handles MCP initialization, tool discovery and calls. [tools.js](../src/tools.js) validates arguments and routes requests. Run `npx -y https://github.com/1597-os/mynextjob/archive/refs/tags/v0.4.0.tar.gz --help` to inspect the registered tools, or `npx -y https://github.com/1597-os/mynextjob/archive/refs/tags/v0.4.0.tar.gz review_resume --schema` for a JSON contract. [MCP setup](quickstart.md#mcp-clients)
 
 ## What the score means
 
@@ -27,7 +27,7 @@ Comparison measures the fraction of criteria with a supporting phrase. Resume re
 ## Without a posting
 
 ```sh
-npx -y mynextjob explore_companies <<'JSON'
+npx -y https://github.com/1597-os/mynextjob/archive/refs/tags/v0.4.0.tar.gz explore_companies <<'JSON'
 {
   "resume": "I measured tail latency for image inference and shipped a tracing library.",
   "criteria": [

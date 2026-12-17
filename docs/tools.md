@@ -2,7 +2,7 @@
 
 [Quickstart](quickstart.md)
 
-The CLI and MCP server accept the same tool names and JSON inputs. Run `npx -y mynextjob --help` to list available tools and `npx -y mynextjob plan_project --schema` to inspect a tool's inputs. Send one JSON object on standard input to call a tool. [Copy-pastable resume review](resume.md)
+The CLI and MCP server accept the same tool names and JSON inputs. Run `npx -y https://github.com/1597-os/mynextjob/archive/refs/tags/v0.4.0.tar.gz --help` to list available tools and `npx -y https://github.com/1597-os/mynextjob/archive/refs/tags/v0.4.0.tar.gz plan_project --schema` to inspect a tool's inputs. Send one JSON object on standard input to call a tool. [Copy-pastable resume review](resume.md)
 
 | Workflow | Tools |
 | --- | --- |

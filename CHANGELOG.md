@@ -2,8 +2,8 @@
 
 ## 0.4.0
 
-- Run the toolkit from npm with Node.js 22 or later. `npx -y mynextjob demo` compares fictional roles locally, and `npx -y mynextjob shortlist` searches public employer boards.
-- Use `npx -y mynextjob mcp` to start the local stdio server for Claude Code, Claude Desktop or Codex under the `mynextjob` alias.
+- Run the toolkit from the pinned v0.4.0 GitHub archive with Node.js 22 or later. `npx -y https://github.com/1597-os/mynextjob/archive/refs/tags/v0.4.0.tar.gz demo` compares fictional roles locally, and `npx -y https://github.com/1597-os/mynextjob/archive/refs/tags/v0.4.0.tar.gz shortlist` searches public employer boards.
+- Use `npx -y https://github.com/1597-os/mynextjob/archive/refs/tags/v0.4.0.tar.gz mcp` to start the local stdio server for Claude Code, Claude Desktop or Codex under the `mynextjob` alias.
 
 ## 0.3.0 · mynextjob
 
