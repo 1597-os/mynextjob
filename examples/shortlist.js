@@ -8,7 +8,13 @@ async function run(name, args) {
   if (result.isError) throw new Error(result.content[0].text);
   return JSON.parse(result.content[0].text);
 }
-const read = name => JSON.parse(readFileSync(name, 'utf8'));
+function read(name) {
+  try {
+    return JSON.parse(readFileSync(name, 'utf8'));
+  } catch {
+    throw new Error('Could not read the JSON profile.');
+  }
+}
 try {
   const [file, raw] = process.argv.slice(2);
   const { boards, keywords, resume, criteria } = file ? read(file) : read(new URL('./shortlist.json', import.meta.url));
@@ -18,6 +24,9 @@ try {
   }
   for (const [index, job] of results.entries()) {
     console.log('\n' + (index + 1) + '. ' + job.title, '|', job.location || 'Location unknown');
+    for (const { quote, sharedWording } of job.quotes) {
+      console.log('  ' + quote + (sharedWording ? ' (shared wording)' : ''));
+    }
     console.log(job.url);
   }
   if (diagnostics.every(d => d.status !== 'ok')) process.exitCode = 1;
@@ -28,10 +37,14 @@ try {
     const { listing, location } = job;
     const input = { resume, criteria, listing };
     const review = await run('review_resume', input);
-    const terms = await run('check_work_location', { text: listing.text, ...(location && {location}) });
+    const locationLabel = [...location].slice(0, 240).join('').trim();
+    const terms = await run('check_work_location', {
+      text: listing.text,
+      ...(locationLabel && { location: locationLabel }),
+    });
     console.log('\nREVIEW  /  ' + listing.title);
     if (job.truncated) console.log('Partial text. Check the full listing for terms.');
-    console.log('Location evidence:', terms.restriction ?? terms.remoteQuote ?? 'Check with employer');
+    console.log('Location evidence:', terms.restriction || terms.remoteQuote || 'Check with employer');
     console.log('Sponsorship:', terms.visa, terms.visaQuote ?? '');
     for (const item of review.evidence) {
       console.log('\n' + item.criterion, '\n  Role:', item.listingQuote ?? 'No match', '\n  You: ', item.resumeQuote ?? 'No match');
@@ -45,7 +58,8 @@ try {
       console.log(project.requirementQuote, '\n', project.syntheticStart, '\n', project.validation);
     }
   }
-} catch {
+} catch (error) {
+  console.error(error.message);
   console.error('Check the JSON file, board identifiers and posting URL. See docs/quickstart.md.');
   process.exitCode = 1;
 }
