@@ -49,11 +49,16 @@ test('both CLI entry points expose mynextjob help, version and tool schemas', ()
 
     const help = run();
     assert.match(help, /^mynextjob by 1597 \| https:\/\/mynextjob\.work$/m);
+    assert.match(help, /^GitHub: https:\/\/github\.com\/1597-os\/mynextjob$/m);
+    assert.match(help, /^If this helps your search, a star on GitHub helps other job seekers find it\.$/m);
     assert.match(help, /claude mcp add --transport stdio mynextjob -- npx -y mynextjob mcp/);
     assert.match(help, /npx -y mynextjob demo/);
     assert.match(help, /npx -y mynextjob shortlist/);
     assert.match(help, /^  mynextjob TOOL --schema$/m);
-    assert.match(run('--help'), /^review_resume\s/m);
+    const listed = run('--help');
+    assert.match(listed, /^GitHub: https:\/\/github\.com\/1597-os\/mynextjob$/m);
+    assert.match(listed, /^If this helps your search, a star on GitHub helps other job seekers find it\.$/m);
+    assert.match(listed, /^review_resume\s/m);
     assert.equal(run('--version').trim(), pkg.version);
     assert.equal(JSON.parse(run('review_resume', '--schema')).type, 'object');
   }

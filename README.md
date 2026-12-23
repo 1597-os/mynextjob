@@ -8,6 +8,10 @@ Free, open-source toolkit by 1597. Requires Node.js 22 or later.
 
 [Hosted app](https://mynextjob.work) · [Quickstart](#quickstart) · [Tools and workflow](#tools-and-workflow) · [Benchmarks](#search-benchmarks) · [MIT license](https://github.com/1597-os/mynextjob/blob/main/LICENSE)
 
+[![GitHub stars](https://img.shields.io/github/stars/1597-os/mynextjob?style=social)](https://github.com/1597-os/mynextjob)
+
+Job seekers deserve a free, open-source toolkit they can run themselves. If mynextjob helps your search, a star on GitHub helps other job seekers find it.
+
 ## Quickstart
 
 Install in Claude Code.
