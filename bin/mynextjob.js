@@ -6,6 +6,8 @@ const [name, flag] = process.argv.slice(2);
 const tool = tools.find(t => t.name === name);
 if (!name || name === '--help') {
   console.log(`${pkg.name} by ${pkg.author} | ${pkg.homepage}
+GitHub: https://github.com/1597-os/mynextjob
+If this helps your search, a star on GitHub helps other job seekers find it.
 
 Connect Claude Code (Node.js 22+):
   claude mcp add --transport stdio mynextjob -- npx -y mynextjob mcp
